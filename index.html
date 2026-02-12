@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love 💖</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Comic Sans MS', cursive;
+  background:linear-gradient(135deg,#ffd6e8,#ffe6f2,#ffcce0);
+  overflow:hidden;
+  text-align:center;
+  color:#8b3a62;
+}
+
+.page{
+  display:none;
+  height:100vh;
+  width:100vw;
+  padding:30px;
+  box-sizing:border-box;
+}
+.active{display:block;}
+
+button{
+  padding:12px 22px;
+  border:none;
+  border-radius:25px;
+  background:#ff8fcf;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  margin:10px;
+  transition:0.3s;
+}
+button:hover{
+  background:#ff4fa3;
+  transform:scale(1.1);
+}
+
+/* CONFETTI */
+.confetti{
+  position:fixed;
+  width:8px;
+  height:8px;
+  top:0;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(100vh) rotate(360deg);}
+}
+
+/* FLOATING HEARTS */
+.heart{
+  position:fixed;
+  width:20px;
+  height:20px;
+  background:#ff4fa3;
+  transform:rotate(45deg);
+  animation:floatUp 6s linear infinite;
+}
+.heart:before,
+.heart:after{
+  content:'';
+  position:absolute;
+  width:20px;
+  height:20px;
+  background:#ff4fa3;
+  border-radius:50%;
+}
+.heart:before{top:-10px;left:0;}
+.heart:after{left:-10px;top:0;}
+
+@keyframes floatUp{
+  from{transform:translateY(100vh) rotate(45deg);}
+  to{transform:translateY(-10vh) rotate(45deg);}
+}
+
+/* SPARKLES */
+.sparkle{
+  position:fixed;
+  width:6px;
+  height:6px;
+  background:white;
+  border-radius:50%;
+  pointer-events:none;
+  animation:fade 1s linear forwards;
+}
+@keyframes fade{
+  to{opacity:0;transform:scale(2);}
+}
+
+/* BEAR */
+.bear{
+  position:relative;
+  width:140px;
+  height:140px;
+  margin:20px auto;
+}
+.head{
+  width:120px;
+  height:110px;
+  background:#8b5a2b;
+  border-radius:50%;
+  position:absolute;
+  top:20px;
+  left:10px;
+}
+.ear{
+  width:40px;
+  height:40px;
+  background:#8b5a2b;
+  border-radius:50%;
+  position:absolute;
+  top:0;
+}
+.ear.left{left:10px;}
+.ear.right{right:10px;}
+
+.eye{
+  width:14px;
+  height:14px;
+  background:black;
+  border-radius:50%;
+  position:absolute;
+  top:50px;
+}
+.eye.left{left:35px;}
+.eye.right{right:35px;}
+.eye.closed{
+  height:3px;
+}
+
+.blush{
+  width:18px;
+  height:10px;
+  background:pink;
+  border-radius:50%;
+  position:absolute;
+  top:65px;
+}
+.blush.left{left:25px;}
+.blush.right{right:25px;}
+
+.nose{
+  width:20px;
+  height:15px;
+  background:black;
+  border-radius:50%;
+  position:absolute;
+  top:70px;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+/* THUMB WAR */
+.gameArea{
+  position:relative;
+  height:260px;
+  margin-top:20px;
+}
+
+.thumb{
+  width:60px;
+  height:100px;
+  background:#f5c6a5;
+  border-radius:40px;
+  position:absolute;
+  cursor:pointer;
+}
+
+.player{left:20%; bottom:0;}
+.ai{right:20%; top:20px;}
+
+.barContainer{
+  width:80%;
+  height:15px;
+  background:#ffd6e8;
+  margin:10px auto;
+  border-radius:10px;
+}
+
+.bar{
+  height:100%;
+  background:#ff4fa3;
+  width:100%;
+  border-radius:10px;
+}
+
+.winText{
+  font-size:20px;
+  margin-top:15px;
+}
+
+.explosion{
+  position:fixed;
+  width:15px;
+  height:15px;
+  background:red;
+  border-radius:50%;
+  animation:explode 1s ease-out forwards;
+}
+@keyframes explode{
+  to{
+    transform:scale(5);
+    opacity:0;
+  }
+}
+
+.scroll{
+  height:60vh;
+  overflow-y:auto;
+  padding:15px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9b7b3a.mp3?filename=romantic-background-112191.mp3">
+</audio>
+
+<script>
+/* CONFETTI */
+for(let i=0;i<40;i++){
+ let c=document.createElement("div");
+ c.className="confetti";
+ c.style.left=Math.random()*100+"vw";
+ c.style.animationDuration=(3+Math.random()*5)+"s";
+ c.style.backgroundColor=["#ff99c8","#ffcce0","#ff66a3"][Math.floor(Math.random()*3)];
+ document.body.appendChild(c);
+}
+
+/* HEARTS */
+for(let i=0;i<15;i++){
+ let h=document.createElement("div");
+ h.className="heart";
+ h.style.left=Math.random()*100+"vw";
+ h.style.animationDuration=(4+Math.random()*4)+"s";
+ document.body.appendChild(h);
+}
+
+/* SPARKLE */
+document.addEventListener("mousemove",e=>{
+ let s=document.createElement("div");
+ s.className="sparkle";
+ s.style.left=e.pageX+"px";
+ s.style.top=e.pageY+"px";
+ document.body.appendChild(s);
+ setTimeout(()=>s.remove(),1000);
+});
+
+/* NAV */
+function nextPage(n){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById("page"+n).classList.add("active");
+}
+
+/* HUG */
+function hug(){
+ document.querySelectorAll(".eye").forEach(e=>e.classList.add("closed"));
+ document.getElementById("hugText").innerHTML="The bear closes its eyes, blushes, and hugs you tightly 💕";
+ document.getElementById("bgMusic").play();
+}
+
+/* ADVANCED THUMB WAR */
+let playerHealth=100;
+let aiHealth=100;
+let timer=15;
+let gameInterval;
+
+function startGame(){
+ gameInterval=setInterval(()=>{
+   timer--;
+   document.getElementById("timer").innerText="Time: "+timer+"s";
+   if(timer<=0){
+     aiHealth=0;
+     endGame();
+   }
+ },1000);
+}
+
+function hitAI(){
+ aiHealth-=10;
+ document.getElementById("aiBar").style.width=aiHealth+"%";
+ if(aiHealth<=0){
+   endGame();
+ }
+}
+
+function endGame(){
+ clearInterval(gameInterval);
+ document.getElementById("winMessage").innerHTML=
+ "You defeated me in thumb war, so here’s my heart, keep it I won’t take it back ❤️";
+ for(let i=0;i<20;i++){
+   let ex=document.createElement("div");
+   ex.className="explosion";
+   ex.style.left=Math.random()*100+"vw";
+   ex.style.top=Math.random()*100+"vh";
+   document.body.appendChild(ex);
+   setTimeout(()=>ex.remove(),1000);
+ }
+}
+
+function moveAI(){
+ document.getElementById("aiThumb").style.top=Math.random()*150+"px";
+}
+setInterval(moveAI,800);
+</script>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+<h1>Press for a Hug 💕</h1>
+<div class="bear">
+ <div class="ear left"></div>
+ <div class="ear right"></div>
+ <div class="head">
+   <div class="eye left"></div>
+   <div class="eye right"></div>
+   <div class="blush left"></div>
+   <div class="blush right"></div>
+   <div class="nose"></div>
+ </div>
+</div>
+<button onclick="hug()">Press Me 🤗</button>
+<p id="hugText"></p>
+<button onclick="nextPage(2); startGame()">Next ➡️</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+<h1>Advanced Thumb War 💕</h1>
+<div id="timer">Time: 15s</div>
+
+<div class="barContainer">
+ <div id="aiBar" class="bar"></div>
+</div>
+
+<div class="gameArea">
+ <div class="thumb player"></div>
+ <div class="thumb ai" id="aiThumb" onclick="hitAI()"></div>
+</div>
+
+<div class="winText" id="winMessage"></div>
+<button onclick="nextPage(3)">Next ➡️</button>
+</div>
+
+<!-- PAGE 6 FINAL PAGE WITH EXACT PARAGRAPH -->
+<div id="page6" class="page">
+<h1>Happy 3 Month Anniversary My Love 🎉💖</h1>
+<div class="scroll">
+<p>
+Three months with you feels like both a gentle beginning and a lifetime of warmth folded into my hands. Loving you has never felt like a choice I had to think about—it felt natural, like breathing, like the sun rising exactly when it’s meant to. From the very first moment, my heart recognized you as home, and I have no regrets at loving you, not a single one; if anything, I only wish I had found you sooner. These past months have been filled with your laughter echoing in my thoughts, your smile living rent-free in my mind, and your voice becoming my favorite sound in the world. You have turned ordinary days into memories I hold close, and even the quiet moments with you feel extraordinary. I carry so much gratitude in my heart for the way you care, the way you understand, the way you simply are. I would walk kilometers just to hug you right now, just to feel your arms around me and know that this beautiful, gentle, powerful love we share is real. Being with you feels safe and exciting all at once, like I’ve found both peace and adventure in the same person. Thank you for loving me, for choosing me, for sharing your heart with mine. Three months may sound small to the world, but to me it’s three months of growing, feeling, dreaming, and falling deeper for you every single day. And if this is only the beginning, then I cannot wait to see how much more beautifully our story unfolds.
+</p>
+<h2>I LOVE YOU 💖</h2>
+</div>
+</div>
+
+</body>
+</html>
